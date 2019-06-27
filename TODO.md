@@ -1,11 +1,12 @@
 Notes for myself and don't bubble up to issues.
 
-# Deployment: Migrate from Rebrandly to GH Releases
+# TODO
 
-We should do actual GH releases from a pipeline... pre-release is automatic but full release requires manual approval.
-
-Also available at:
-https://cdn.jsdelivr.net/gh/alejandro5042/azdo-userscripts/src/azdo-pr-dashboard.user.js
+- Remove random GH pages environment
+- Add AzDO CI to run `eslint`
+- Add `eslint` for `lodash`
+- Deployment: Migrate from Rebrandly to GH Releases
+  - We should do actual GH releases from a pipeline... pre-release is automatic but full release requires manual approval.
 
 # Notes from 2019-06-26
 
@@ -30,3 +31,8 @@ https://cdn.jsdelivr.net/gh/alejandro5042/azdo-userscripts/src/azdo-pr-dashboard
 - Sparse owned files, fast: https://dev.azure.com/ni/DevCentral/_git/ASW/pullrequest/27997?_a=files
 - Big and virtual tree loading: https://dev.azure.com/ni/DevCentral/_git/ASW/pullrequest/25966?_a=files#
 - Non-ASW repo: https://dev.azure.com/ni/LabVIEW.Tools/_git/Source/pullrequest/27980?_a=files&path=%2F
+
+# Random
+
+Also available at:
+https://cdn.jsdelivr.net/gh/alejandro5042/azdo-userscripts/src/azdo-pr-dashboard.user.js
