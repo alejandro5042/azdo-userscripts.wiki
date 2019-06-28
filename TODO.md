@@ -8,6 +8,7 @@ Notes for myself and don't bubble up to issues.
 - Deployment: Migrate from Rebrandly to GH Releases
   - We should do actual GH releases from a pipeline... pre-release is automatic but full release requires manual approval.
 - Post here: https://developercommunity.visualstudio.com/content/idea/365746/add-a-checkbox-in-pull-request-file-list-for-each.html
+- Change sponsorship to $5
 
 # Notes from 2019-06-26
 
