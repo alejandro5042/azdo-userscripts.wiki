@@ -9,13 +9,12 @@ Notes for myself and don't bubble up to issues.
   - https://github.com/alejandro5042/azdo-userscripts/releases/latest/download/azdo-pr-dashboard.user.js
 - Post here: https://developercommunity.visualstudio.com/content/idea/365746/add-a-checkbox-in-pull-request-file-list-for-each.html
 - Use WeakMap for caching?
-
-# GitHub
-
+- [ReleaseIt](https://github.com/release-it/release-it/blob/master/README.md)
 - Badges
   - https://naereen.github.io/badges/
   - https://shields.io/
 - [Enforce DCO?](https://probot.github.io/apps/dco/)
+- [Awesome Actions](https://github.com/sdras/awesome-actions/blob/master/README.md)
 
 # Notes from 2019-06-26
 
@@ -45,3 +44,26 @@ Notes for myself and don't bubble up to issues.
 
 Also available at:
 https://cdn.jsdelivr.net/gh/alejandro5042/azdo-userscripts/src/azdo-pr-dashboard.user.js
+
+# Babel?
+
+```
+// ==UserScript==
+// @name         New ES6-Userscript
+// @namespace    http://tampermonkey.net/
+// @version      0.1
+// @description  shows how to use babel compiler
+// @author       You
+// @require      https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.18.2/babel.js
+// @require      https://cdnjs.cloudflare.com/ajax/libs/babel-polyfill/6.16.0/polyfill.js
+// @match        <$URL$>
+// ==/UserScript==
+
+var inline_src = (<><![CDATA[
+
+    // Your code here...
+
+]]></>).toString();
+var c = Babel.transform(inline_src, { presets: [ "es2015", "es2016" ] });
+eval(c.code);
+```
