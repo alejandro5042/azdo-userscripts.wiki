@@ -8,6 +8,14 @@ Notes for myself and don't bubble up to issues.
   - We should do actual GH releases from a pipeline... pre-release is automatic but full release requires manual approval.
   - https://github.com/alejandro5042/azdo-userscripts/releases/latest/download/azdo-pr-dashboard.user.js
 - Post here: https://developercommunity.visualstudio.com/content/idea/365746/add-a-checkbox-in-pull-request-file-list-for-each.html
+- Use WeakMap for caching?
+
+# GitHub
+
+- Badges
+  - https://naereen.github.io/badges/
+  - https://shields.io/
+- [Enforce DCO?](https://probot.github.io/apps/dco/)
 
 # Notes from 2019-06-26
 
