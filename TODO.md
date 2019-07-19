@@ -6,6 +6,7 @@ Notes for myself and don't bubble up to issues.
 - Deployment: Migrate from Rebrandly to GH Releases
   - We should do actual GH releases from a pipeline... pre-release is automatic but full release requires manual approval.
   - https://github.com/alejandro5042/azdo-userscripts/releases/latest/download/azdo-pr-dashboard.user.js
+  - Also: https://cdn.jsdelivr.net/gh/alejandro5042/azdo-userscripts/src/azdo-pr-dashboard.user.js
 - Post here: https://developercommunity.visualstudio.com/content/idea/365746/add-a-checkbox-in-pull-request-file-list-for-each.html
 - Use WeakMap for caching?
 - [ReleaseIt](https://github.com/release-it/release-it/blob/master/README.md)
