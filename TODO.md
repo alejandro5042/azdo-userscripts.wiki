@@ -16,6 +16,7 @@ Notes for myself and don't bubble up to issues.
 - [Awesome Actions](https://github.com/sdras/awesome-actions/blob/master/README.md)
 - Make GreasyFork the official site, remove Rebrandly: https://greasyfork.org/en/scripts/381397-azdo-pull-request-improvements
 - Rename the userscript
+- Testing? karma and jasmine, testcafe (most common) and cyprus
 
 # Notes from 2019-06-26
 
@@ -48,7 +49,7 @@ https://cdn.jsdelivr.net/gh/alejandro5042/azdo-userscripts/src/azdo-pr-dashboard
 
 # Babel?
 
-```
+```js
 // ==UserScript==
 // @name         New ES6-Userscript
 // @namespace    http://tampermonkey.net/
@@ -67,4 +68,87 @@ var inline_src = (<><![CDATA[
 ]]></>).toString();
 var c = Babel.transform(inline_src, { presets: [ "es2015", "es2016" ] });
 eval(c.code);
+```
+
+# Scrollbar
+```css
+::-webkit-scrollbar {
+  width: 15px;
+  height: 15px;
+}
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner {
+  background: #222;
+}
+::-webkit-scrollbar-thumb {
+  background: #444;
+}
+```
+
+# Update checks
+```js
+console.log(GM_info.script.updateURL);
+console.log(GM_info.scriptUpdateURL);
+console.log(GM_info.downloadMode);
+```
+
+# Caching
+```js
+
+  function cacheOne(valueCallback) {
+    let value;
+    let lastKey;
+    let hasLastKey = false;
+    return (key) => {
+      if (!hasLastKey || lastKey !== key) {
+        value = valueCallback(key);
+        lastKey = key;
+        hasLastKey = true;
+      }
+      return value;
+    };
+  }
+
+  // TODO: Bug if update is pushed.
+  function cacheForPage(valueCallback) {
+    const cacheOneInstance = cacheOne(valueCallback);
+    return () => cacheOneInstance(window.location.pathname);
+  }
+
+  const getPageData = cacheForPage(() => JSON.parse(document.getElementById('dataProviders').innerHTML).data);
+```
+
+# Old Review Code
+```js
+if (reviewProperties && reviewProperties.version < 4 && reviewProperties.fileProperties) {
+  for (const file of reviewProperties.fileProperties) {
+    for (const reviewer of [file.Owner, file.Alternate, file.Reviewers].flat()) {
+      if (reviewer.includes(currentUser.uniqueName)) {
+        filesToReview.push(file.Path);
+      }
+    }
+    if (file.Owner.includes(currentUser.uniqueName)) {
+      filesToRoles[file.Path] = 'O';
+    }
+    if (file.Alternate.includes(currentUser.uniqueName)) {
+      filesToRoles[file.Path] = 'A';
+    }
+    if (_(file.Reviewers).some(r => r.includes(currentUser.uniqueName))) {
+      filesToRoles[file.Path] = 'R';
+    }
+    // eslint-disable-next-line no-inner-declarations
+    function fromEmail(role, fullEmail) {
+      const email = fullEmail.match(/<(.*)>/)[1];
+      const reviewer = _(pr.reviewers).find(r => r.uniqueName === email);
+      let vote = reviewer ? reviewer.vote : -100;
+      const voteStrs = { 10: '✓', 5: '✓', 0: '', '-5': '⏲', '-10': '⨉', '-100': '?' };
+      vote = voteStrs[vote];
+
+      const name = fullEmail.replace(/<.*/, '').replace(/"/g, '');
+      return `${name} (${vote})`;
+    }
+    filesToAllRoles[file.Path] = `${fromEmail('O', file.Owner)}<br>${fromEmail('A', file.Alternate)}<br>${file.Reviewers.sort().map(r => `R: ${fromEmail('R', r)}`).join('<br>')}`;
+  }
+} else {
+  # New stuff here...
+}
 ```
