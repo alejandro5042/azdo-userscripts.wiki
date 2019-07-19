@@ -2,7 +2,6 @@ Notes for myself and don't bubble up to issues.
 
 # TODO
 
-- Remove random GH pages environment
 - Add `eslint` for `lodash`
 - Deployment: Migrate from Rebrandly to GH Releases
   - We should do actual GH releases from a pipeline... pre-release is automatic but full release requires manual approval.
@@ -15,6 +14,8 @@ Notes for myself and don't bubble up to issues.
   - https://shields.io/
 - [Enforce DCO?](https://probot.github.io/apps/dco/)
 - [Awesome Actions](https://github.com/sdras/awesome-actions/blob/master/README.md)
+- Make GreasyFork the official site, remove Rebrandly: https://greasyfork.org/en/scripts/381397-azdo-pull-request-improvements
+- Rename the userscript
 
 # Notes from 2019-06-26
 
