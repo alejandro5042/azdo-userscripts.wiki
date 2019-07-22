@@ -1,7 +1,12 @@
 Notes for myself and don't bubble up to issues.
 
+# Scratch
+
+https://gist.github.com/alejandro5042/96fa381685b77b469b74eddceae13d2c
+
 # TODO
 
+- Remove https://greasyfork.org/en/scripts/381397-azdo-pull-request-improvements/admin
 - Add `eslint` for `lodash`
 - Deployment: Migrate from Rebrandly to GH Releases
   - We should do actual GH releases from a pipeline... pre-release is automatic but full release requires manual approval.
