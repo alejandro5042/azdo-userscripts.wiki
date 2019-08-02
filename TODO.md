@@ -76,18 +76,9 @@ var c = Babel.transform(inline_src, { presets: [ "es2015", "es2016" ] });
 eval(c.code);
 ```
 
-# Scrollbar
-```css
-::-webkit-scrollbar {
-  width: 15px;
-  height: 15px;
-}
-::-webkit-scrollbar-track, ::-webkit-scrollbar-corner {
-  background: #222;
-}
-::-webkit-scrollbar-thumb {
-  background: #444;
-}
+# Blacking out identities
+```js
+$('.vc-pullrequest-callout-text, .vc-pullrequest-created-by-section, .identity-picture, .vc-pullrequest-detail-branch-name:first, .reviewer-name-status-container div.ms-TooltipHost span, .la-user-icon, .vc-discussion-comment-author, .inline-identity').css('background', 'rgba(0,0,0,0.2)').css('color', 'transparent').filter('img').css('-webkit-filter', 'brightness(0%)').css('opacity', 0.5)
 ```
 
 # Update checks
