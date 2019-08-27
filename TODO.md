@@ -6,6 +6,7 @@ https://gist.github.com/alejandro5042/96fa381685b77b469b74eddceae13d2c
 
 # TODO
 
+- Parcel can copy static files now
 - Remove https://greasyfork.org/en/scripts/381397-azdo-pull-request-improvements/admin
 - Add `eslint` for `lodash`
 - Deployment: Migrate from Rebrandly to GH Releases
