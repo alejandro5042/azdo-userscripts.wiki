@@ -8,6 +8,7 @@ https://gist.github.com/alejandro5042/96fa381685b77b469b74eddceae13d2c
 
 # TODO
 
+- `try/catch` and if error, prompt user to go to `support.md`
 - Parcel can copy static files now
 - Remove https://greasyfork.org/en/scripts/381397-azdo-pull-request-improvements/admin
 - Add `eslint` for `lodash`
