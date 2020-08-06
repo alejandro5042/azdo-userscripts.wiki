@@ -153,3 +153,110 @@ if (reviewProperties && reviewProperties.version < 4 && reviewProperties.filePro
   # New stuff here...
 }
 ```
+
+# Other
+
+```js
+      // session.onEveryNew(document, '.view-lines', diff => {
+      //   let alreadyHasHighlighting = false;
+      //   let lineCount = 0;
+      //   let lastLine = null;
+      //   for (const line of diff.querySelectorAll('.view-line > span > span')) {
+      //     lineCount += 1;
+      //     lastLine = line;
+      //     if (line.className !== 'mtk1') {
+      //       alreadyHasHighlighting = true;
+      //       break;
+      //     }
+      //   }
+      //   if (alreadyHasHighlighting) return;
+      //   if (lineCount === 0) return;
+      //   if (lineCount === 1 && lastLine.innerText === 'Loading...') return;
+
+      //   const container = diff.closest('body'); // TODO: HACK
+      //   const fileName = container.querySelector('.full-path').innerText;
+      //   const ext = /(?:\.([^.]+))?$/.exec(fileName)[1];
+
+      //   console.debug('Trying to highlight:', fileName);
+
+      //   let language = ext;
+      //   if (language === 'vhd') {
+      //     language = 'lua';
+      //   }
+      //   if (!hljs.getLanguage(language)) {
+      //     let code = '';
+      //     for (const line of diff.querySelectorAll('.view-line')) {
+      //       code += `${line.innerText}\n`;
+      //     }
+      //     const result = hljs.highlightAuto(code);
+      //     language = result.language;
+      //   }
+
+      //   if (language) {
+      //     console.debug(`Highlighting <${fileName}> as ${language}`);
+      //     let stack = null;
+      //     for (const line of diff.querySelectorAll('.view-line')) {
+      //       const highlight = hljs.highlight(language, line.innerText, true, stack);
+      //       line.innerHTML = highlight.value;
+      //       stack = highlight.top;
+      //     }
+      //   } else {
+      //     console.debug(`Not highlighting <${fileName}>. A language was not auto-detected.`);
+      //   }
+      // });
+
+
+
+      
+      session.onEveryNew(section, 'colgroup', colgroup => {
+            colgroup.querySelector('col:nth-of-type(4)').insertAdjacentHTML('afterend', '<col style="width: 5rem;">');
+            colgroup.querySelector('col:nth-of-type(4)').insertAdjacentHTML('afterend', '<col style="width: 5rem;">');
+          });
+
+
+  function annotatePullRequestRow(pullRequestRow, html) {
+    annotatePullRequestTitle(pullRequestRow, html);
+    // const precedingColumn = pullRequestRow.querySelector('td[data-column-index="2"]');
+    // precedingColumn.insertAdjacentHTML('afterend', `
+    //     <td class="bolt-table-cell bolt-list-cell" role="gridcell">
+    //       <div class="bolt-table-cell-content flex-row flex-center">
+    //         <div class="flex-row flex-center">
+    //           ${html}
+    //         </div>
+    //       </div>
+    //     </td>`);
+  }
+
+
+  
+      // Get non-deleted pr threads, ordered from newest to oldest.
+      // const prThreads = (await $.get(`${pr.url}/threads?api-version=5.0`)).value.filter(x => !x.isDeleted).reverse();
+      // assignSortOrderToPullRequest(row, getReviewerAddedOrResetTimestamp(prThreads, currentUser.uniqueName) || pr.createdDate);
+
+
+      function assignSortOrderToPullRequest(pullRequestRow, sortingTimestampAscending) {
+        // Order the reviews by when the current user was added (reviews that the user was added to most recently are listed last). We do this by ordering the rows inside a reversed-order flex container.
+        // The order property is a 32-bit integer. If treat it as number of seconds, that allows a range of 68 years (2147483647 / (60 * 60 * 24 * 365)) in the positive values alone.
+        // Dates values are number of milliseconds since 1970, so we wouldn't overflow until 2038. Still, we might as well subtract a more recent reference date, i.e. 2019.
+        const secondsSince2019 = Math.trunc((Date.parse(sortingTimestampAscending) - Date.parse('2019-01-01')) / 1000);
+        pullRequestRow.style.order = secondsSince2019;
+      }
+      
+      function getReviewerAddedOrResetTimestamp(prThreadsNewestFirst, reviewerUniqueName) {
+        for (const thread of prThreadsNewestFirst) {
+          if (thread.properties) {
+            if (Object.prototype.hasOwnProperty.call(thread.properties, 'CodeReviewReviewersUpdatedAddedIdentity')) {
+              const addedReviewer = thread.identities[thread.properties.CodeReviewReviewersUpdatedAddedIdentity.$value];
+              if (addedReviewer.uniqueName === reviewerUniqueName) {
+                return thread.publishedDate;
+              }
+            } else if (Object.prototype.hasOwnProperty.call(thread.properties, 'CodeReviewResetMultipleVotesExampleVoterIdentities')) {
+              if (Object.keys(thread.identities).filter(x => thread.identities[x].uniqueName === reviewerUniqueName)) {
+                return thread.publishedDate;
+              }
+            }
+          }
+        }
+        return null;
+      }
+```
